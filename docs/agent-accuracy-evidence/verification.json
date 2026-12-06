@@ -1,0 +1,17 @@
+{
+  "backend": {
+    "passed": 31,
+    "total": 31,
+    "seconds": 84.061
+  },
+  "frontend": {
+    "passed": 29,
+    "total": 29
+  },
+  "production_build": "passed; existing greater-than-500kB bundle advisory",
+  "real_application_checks": 12,
+  "restart_persistence": "passed",
+  "expanded_desktop_mobile_contracts": "passed",
+  "live_provider": "HTTP 402; quality unverified",
+  "production_docker": "unverified"
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "148b3a1b-d33b-444a-a91c-22d82ddd8a09",
+  "failure_type": "insufficient_rows_after_drop",
+  "normalized_error": "only <number> usable rows remain, fewer than the requested <number> clusters. choose another missing-value strategy or dataset.",
+  "recommended_diff": {
+    "missing_value_strategy": {
+      "before": "drop_rows",
+      "after": "mean_impute"
+    }
+  },
+  "informed_by_successful_retry": "cd33dbb8-ef70-4d26-acd5-01dd05ba2004",
+  "prior_proven_fix_ranked_first": true,
+  "recommendation_cites_prior_retry": true
+}

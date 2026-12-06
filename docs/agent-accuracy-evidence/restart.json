@@ -1,0 +1,18 @@
+{
+  "workspace_id": "48112861-79bf-4469-acda-0bf93bf472cd",
+  "workflow_id": "373e044d-20d9-4d1b-8838-055aa98076b7",
+  "authenticated_state_equal_after_restart": true,
+  "environment_file_unchanged": true,
+  "artifact_unchanged": true,
+  "counts": {
+    "workflows": 1,
+    "feedback": 13,
+    "tasks": 20,
+    "plans": 8,
+    "runs": 4,
+    "edges": 2,
+    "sources": 4,
+    "citations": 6
+  },
+  "scope": "API, ingestion worker, experiment worker, web server and native isolated PostgreSQL were restarted. Existing configured services were untouched."
+}

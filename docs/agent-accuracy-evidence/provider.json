@@ -1,0 +1,5 @@
+{
+  "live_mistral_transport": "unavailable",
+  "message": "Mistral returned HTTP 402. Check provider credits or billing, then retry.",
+  "scope": "Live role accuracy remains unverified."
+}

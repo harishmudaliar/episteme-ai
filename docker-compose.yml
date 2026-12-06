@@ -1,0 +1,97 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-episteme}
+      POSTGRES_USER: ${POSTGRES_USER:-episteme}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-episteme-local}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55432}:5432"]
+    volumes: ["episteme_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-episteme}
+      POSTGRES_USER: ${POSTGRES_USER:-episteme}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-episteme-local}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-EpistemeDemo!2026}
+      AI_PROVIDER: ${AI_PROVIDER:-demo}
+      AI_MODEL: ${AI_MODEL:-mistral-small-2603}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AGENT_PROVIDER: ${AGENT_PROVIDER:-demo}
+      LIVE_PROVIDER_URL: ${LIVE_PROVIDER_URL:-}
+      LIVE_PROVIDER_API_KEY: ${LIVE_PROVIDER_API_KEY:-}
+      LIVE_PROVIDER_MODEL: ${LIVE_PROVIDER_MODEL:-}
+      SOURCE_STORAGE_DIR: /data/sources
+      EXPERIMENT_STORAGE_DIR: /data/experiments
+      EXPERIMENT_PROCESS_DIR: /data/experiments/.process
+    ports: ["127.0.0.1:${API_PORT:-8001}:8000"]
+    volumes: ["episteme_sources:/data/sources", "episteme_experiments:/data/experiments"]
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-episteme}
+      POSTGRES_USER: ${POSTGRES_USER:-episteme}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-episteme-local}
+      SOURCE_STORAGE_DIR: /data/sources
+    volumes: ["episteme_sources:/data/sources"]
+    depends_on: {api: {condition: service_healthy}}
+  experiment-worker:
+    build: ./backend
+    command: ["python", "-m", "app.experiment_worker"]
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-episteme}
+      POSTGRES_USER: ${POSTGRES_USER:-episteme}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-episteme-local}
+      EXPERIMENT_STORAGE_DIR: /data/experiments
+      EXPERIMENT_MAX_RUNTIME_SECONDS: ${EXPERIMENT_MAX_RUNTIME_SECONDS:-120}
+      EXPERIMENT_PROCESS_DIR: /data/experiments/.process
+    volumes: ["episteme_experiments:/data/experiments", "episteme_sources:/data/sources:ro"]
+    depends_on: {api: {condition: service_healthy}}
+    restart: unless-stopped
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: [".:/app", "/app/node_modules"]
+    environment:
+      EPISTEME_API_TARGET: http://api:8000
+    command: ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0"]
+    ports: ["5173:5173"]
+    depends_on: [api]
+  web-release:
+    profiles: ["release"]
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports: ["4173:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  episteme_pg:
+  episteme_sources:
+  episteme_experiments:

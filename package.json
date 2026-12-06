@@ -1,0 +1,52 @@
+{
+  "name": "episteme-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts --host 127.0.0.1 --strictPort",
+    "build": "tsc -b && vite build --config vite.config.ts",
+    "build:web": "npm run build",
+    "dev:electron": "concurrently -k \"npm:dev\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "package:win": "npm run build:web && electron-builder --win nsis --x64",
+    "test": "vitest run --pool=threads --maxWorkers=1",
+    "preview": "vite preview --config vite.config.ts --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "autoprefixer": "latest",
+    "lucide-react": "^0.468.0",
+    "postcss": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7",
+    "reactflow": "^11.11.4",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "ai.episteme.researchgraph",
+    "productName": "EPISTEME AI",
+    "directories": { "output": "release/windows" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "electron/assets/episteme.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "EPISTEME AI" }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^10.0.7",
+    "electron": "^34.5.8",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^29.1.1",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "date": "2026-11-29T13:37:50.669Z",
+  "provider": "demo fixtures",
+  "database": "PostgreSQL isolated local demo",
+  "checks": [
+    "Isolated demo authentication uses its own cookie and preserves an existing original-app cookie.",
+    "Uploaded three synthetic PDFs through Sources UI; ingestion worker extracted both pages.",
+    "Paper correction saved in UI, revalidated and reused; disabling feedback restored the unadapted extraction without transferring numbers.",
+    "Started workflow through UI; persisted Paper and Graph handoffs survived reload and no experiment plan exists before graph review.",
+    "Reviewed both-paper evidence, accepted one method edge, rejected two proposals and saved graph learning decisions.",
+    "Approved via UI; real CPU metrics, private plot and four handoffs saved. Repeated approval queued one run.",
+    "Evaluation feedback changed k=4 to k=2, opened an idempotent editable draft, and rejection queued no run.",
+    "UI edited drop_rows plan, approved supported failure, displayed exact diff, then approved successful mean-imputation retry.",
+    "Later proposal cited the proven retry in UI; rejecting it queued no job.",
+    "Completed comparison explicitly flags different datasets and random seeds; paper metrics remain separate.",
+    "Desktop and mobile UI rendered without runtime errors or horizontal page overflow.",
+    "Another authenticated account cannot access workflows, runs or experiment memory."
+  ],
+  "workspace_id": "48112861-79bf-4469-acda-0bf93bf472cd",
+  "paper_feedback_id": "c3a081f2-dddf-475d-b2e0-c889b336af83",
+  "workflow_id": "373e044d-20d9-4d1b-8838-055aa98076b7",
+  "baseline_run_id": "69fccb99-78d3-4a42-b35e-bdb5da5043a6",
+  "baseline_metrics": {
+    "silhouette": {
+      "value": 0.8161921284303342,
+      "available": true,
+      "sample_size": 120,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 1062.9276852364605,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.2497396695947527,
+      "available": true,
+      "reason": null
+    }
+  },
+  "adapted_evaluation_task": "468dfd1d-d55f-4c6d-b5dd-749b9997e671",
+  "failed_run_id": "43569c02-149e-4e32-9379-b3dfc2d0ef43",
+  "retry_run_id": "aa743a30-397f-4ada-a0db-6df620b0dc64",
+  "retry_metrics": {
+    "silhouette": {
+      "value": 0.49584534878458797,
+      "available": true,
+      "sample_size": 10,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 10.250000000000002,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.24886210961543456,
+      "available": true,
+      "reason": null
+    }
+  },
+  "comparison": {
+    "comparable": false,
+    "statement_type": "locally_measured",
+    "uncertainty": "No repeated-seed uncertainty estimate or statistical significance is established by this pair.",
+    "ranking": null,
+    "baseline_run_id": "69fccb99-78d3-4a42-b35e-bdb5da5043a6",
+    "variant_run_id": "19fa0425-964d-44c6-833c-90eb13e8f58d",
+    "baseline_configuration": {
+      "dataset_mode": "demo",
+      "dataset_version_id": null,
+      "feature_columns": [
+        "feature_1",
+        "feature_2"
+      ],
+      "preprocessing": "standardize",
+      "missing_value_strategy": "mean_impute",
+      "method": "kmeans",
+      "cluster_count": 3,
+      "random_seed": 17,
+      "evaluation_metrics": [
+        "silhouette",
+        "calinski_harabasz",
+        "davies_bouldin"
+      ]
+    },
+    "variant_configuration": {
+      "dataset_mode": "csv_version",
+      "dataset_version_id": "79304422-be0c-4213-9ff9-9b82208259ef",
+      "feature_columns": [
+        "a",
+        "b"
+      ],
+      "preprocessing": "standardize",
+      "missing_value_strategy": "mean_impute",
+      "method": "kmeans",
+      "cluster_count": 3,
+      "random_seed": 23,
+      "evaluation_metrics": [
+        "silhouette",
+        "calinski_harabasz",
+        "davies_bouldin"
+      ]
+    },
+    "changed_settings": {
+      "dataset_mode": {
+        "baseline": "demo",
+        "variant": "csv_version"
+      },
+      "dataset_version_id": {
+        "baseline": null,
+        "variant": "79304422-be0c-4213-9ff9-9b82208259ef"
+      },
+      "feature_columns": {
+        "baseline": [
+          "feature_1",
+          "feature_2"
+        ],
+        "variant": [
+          "a",
+          "b"
+        ]
+      },
+      "random_seed": {
+        "baseline": 17,
+        "variant": 23
+      }
+    },
+    "baseline_dataset": {
+      "id": "demo:clustering-v1",
+      "mode": "demo",
+      "title": "Synthetic clustering demo dataset",
+      "version": 1,
+      "fingerprint": "fixture-clustering-v1",
+      "row_count": 120,
+      "columns": [
+        {
+          "name": "feature_1",
+          "type": "number"
+        },
+        {
+          "name": "feature_2",
+          "type": "number"
+        }
+      ]
+    },
+    "variant_dataset": {
+      "id": "79304422-be0c-4213-9ff9-9b82208259ef",
+      "mode": "csv_version",
+      "dataset_version_id": "79304422-be0c-4213-9ff9-9b82208259ef",
+      "source_id": "b531370e-07da-4b3e-ad13-011e4599328c",
+      "title": "Sparse synthetic retry dataset",
+      "file_name": "sparse.csv",
+      "version": 1,
+      "fingerprint": "c7bfb62ee49097f70a6177e3b2d3ab47568218bcbe0cedc67be5423d59298eb1",
+      "row_count": 10,
+      "columns": [
+        {
+          "name": "a",
+          "type": "integer"
+        },
+        {
+          "name": "b",
+          "type": "integer"
+        }
+      ],
+      "diagnostics": {
+        "missing_cells": 8,
+        "complete_numeric_rows": 2,
+        "numeric_missing_rows": {
+          "a": [],
+          "b": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "inspected_rows": 10
+      }
+    },
+    "dataset_changed": true,
+    "interpretation_notes": [
+      "Incompatible evaluation conditions: descriptive values are shown, but a performance ranking is withheld.",
+      "These are locally measured unsupervised internal metrics on usable rows, with no train/test split. Differences do not establish causation; controlled reruns with one changed parameter and repeated seeds are needed.",
+      "Random seeds differ; initialization and silhouette sampling may differ.",
+      "Dataset version or fingerprint differs; score differences may reflect changed observations, not only model settings.",
+      "Feature columns differ; the runs use different input dimensions.",
+      "calinski_harabasz: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld.",
+      "davies_bouldin: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld.",
+      "silhouette: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld."
+    ],
+    "metrics": {
+      "calinski_harabasz": {
+        "baseline": 1062.9276852364605,
+        "variant": 10.250000000000002,
+        "difference": -1052.67768524,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      },
+      "davies_bouldin": {
+        "baseline": 0.2497396695947527,
+        "variant": 0.24886210961543456,
+        "difference": -0.00087756,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      },
+      "silhouette": {
+        "baseline": 0.8161921284303342,
+        "variant": 0.49584534878458797,
+        "difference": -0.32034678,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "workflow_id": "d3dbaade-8e0a-41c2-8b54-fe5c1d8ceb56",
+  "run_id": "a383f598-531a-4755-a7d4-29ea6b4bb039",
+  "handoffs": 4,
+  "resumed_after_api_and_worker_restart": true,
+  "suggestion_plan_id": "efd5c1e9-f8e4-4e44-9b04-3f388140b8a4",
+  "next_step_idempotent": true,
+  "rejected_next_step_queued_no_run": true
+}

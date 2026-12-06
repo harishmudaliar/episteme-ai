@@ -1,0 +1,14 @@
+{
+  "paper_supported_number":true,
+  "paper_unsupported_number":false,
+  "paper_test_partition":["test",82.0,"%"],
+  "paper_missing_baselines":"Not found in the available text.",
+  "graph_method_alias":"uses_same_method",
+  "graph_dataset_identity":"uses_same_dataset",
+  "graph_dataset_version_mismatch":"related_to",
+  "experiment_sparse_preflight":true,
+  "experiment_text_feature_rejected":true,
+  "evaluation_controlled_delta":0.1,
+  "evaluation_incompatible_ranking":false,
+  "evaluation_missing_metric":false
+}

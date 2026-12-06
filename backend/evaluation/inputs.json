@@ -1,0 +1,14 @@
+{
+  "paper": {
+    "evidence": [{"excerpt_id":"p1","source_id":"s1","page":2,"section":"Results","text":"Method: K-means. Dataset: Atlas v1, 100 samples. Validation accuracy was 91%. Test accuracy was 82% on 100 held-out samples. Limitation: small population."}],
+    "unsupported_claim":"Test accuracy was 99% on 100 held-out samples.",
+    "supported_claim":"Test accuracy was 82% on 100 held-out samples."
+  },
+  "graph": {
+    "aliases":["Method: K-means on Atlas v1.","Method: kmeans on Beta v2."],
+    "dataset":["Dataset: Atlas v1.","Dataset: Atlas v1."],
+    "versions":["Dataset: Atlas v1.","Dataset: Atlas v2."]
+  },
+  "experiment":{"dataset":{"id":"csv1","mode":"csv_version","dataset_version_id":"csv1","title":"Sparse fixture","row_count":10,"columns":[{"name":"a","type":"number"},{"name":"b","type":"number"}],"diagnostics":{"complete_numeric_rows":2,"missing_cells":8}},"configuration":{"feature_columns":["a","b"],"missing_value_strategy":"drop_rows","cluster_count":3}},
+  "evaluation":{"baseline":0.6,"variant":0.7}
+}

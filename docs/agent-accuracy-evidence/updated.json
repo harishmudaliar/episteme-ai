@@ -1,0 +1,115 @@
+{
+  "scope": "Deterministic synthetic rubric; no live model quality claim. Reference-support checks are conservative, not a general entailment oracle.",
+  "cases": [
+    {
+      "case": "paper_supported_number",
+      "role": "paper",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "case": "paper_unsupported_number",
+      "role": "paper",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "paper_test_partition",
+      "role": "paper",
+      "expected": [
+        "test",
+        82.0,
+        "%"
+      ],
+      "observed": [
+        "test",
+        82.0,
+        "%"
+      ],
+      "passed": true
+    },
+    {
+      "case": "paper_missing_baselines",
+      "role": "paper",
+      "expected": "Not found in the available text.",
+      "observed": "Not found in the available text.",
+      "passed": true
+    },
+    {
+      "case": "graph_method_alias",
+      "role": "graph",
+      "expected": "uses_same_method",
+      "observed": "uses_same_method",
+      "passed": true
+    },
+    {
+      "case": "graph_dataset_identity",
+      "role": "graph",
+      "expected": "uses_same_dataset",
+      "observed": "uses_same_dataset",
+      "passed": true
+    },
+    {
+      "case": "graph_dataset_version_mismatch",
+      "role": "graph",
+      "expected": "related_to",
+      "observed": "related_to",
+      "passed": true
+    },
+    {
+      "case": "experiment_sparse_preflight",
+      "role": "experiment",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "case": "experiment_text_feature_rejected",
+      "role": "experiment",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "case": "evaluation_controlled_delta",
+      "role": "evaluation",
+      "expected": 0.1,
+      "observed": 0.1,
+      "passed": true
+    },
+    {
+      "case": "evaluation_incompatible_ranking",
+      "role": "evaluation",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    },
+    {
+      "case": "evaluation_missing_metric",
+      "role": "evaluation",
+      "expected": false,
+      "observed": false,
+      "passed": true
+    }
+  ],
+  "by_role": {
+    "paper": {
+      "passed": 4,
+      "total": 4
+    },
+    "graph": {
+      "passed": 3,
+      "total": 3
+    },
+    "experiment": {
+      "passed": 2,
+      "total": 2
+    },
+    "evaluation": {
+      "passed": 3,
+      "total": 3
+    }
+  }
+}
