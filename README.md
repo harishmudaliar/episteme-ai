@@ -4,6 +4,10 @@
 
 ResearchGraph for NavUtkarsh × Leo Hackathon, Problem Statement 03.
 
+## Website deployment follow-up
+
+The existing Vercel website project is `harishmudaliars-projects/episteme-ai` (domain `episteme-ai-virid.vercel.app`). Its settings are now repository root `.`, Vite, install `npm ci`, build `npm run build:web`, output `dist`. Root `vercel.json` proxies `/api` to the preserved `episteme-ai-o85y.vercel.app` FastAPI project before the React fallback. See [push/deployment evidence and current public verification](docs/deployment-progress-2026-12-07.md). Frontend rendering and full hosted workflow status are reported separately there.
+
 ## Current verification: 7 December 2026
 
 The preserved Docker/PostgreSQL stack now migrates to `0014_agent_learning`. Production Nginx web demo acceptance passes PDF extraction, persistence, cited analysis, saved chat, graph review, measured experiments, retry, export and account isolation. Latest Mistral authentication and model-list checks pass; completion requests remain blocked by HTTP 402 (provider credits/billing). The old Vercel URL serves FastAPI, with `/` returning 404 and signup/signin returning database-unavailable 503. No working public website is verified. See [current repair report, client results and deployment actions](docs/repair-progress-2026-12-07.md); earlier release records below are historical.

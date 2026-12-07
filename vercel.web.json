@@ -4,7 +4,14 @@
   "buildCommand": "npm run build:web",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://episteme-ai-virid.vercel.app/api/:path*" },
-    { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/api/:path*",
+      "destination": "https://episteme-ai-o85y.vercel.app/api/:path*"
+    },
+    {
+      "source": "/((?!api(?:/|$)).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "installCommand": "npm ci"
 }

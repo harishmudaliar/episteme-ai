@@ -1,5 +1,9 @@
 # Progress
 
+## Website push/deployment follow-up
+
+Repair source pushed to existing GitHub main at d4b73cd2fd6885fc6d8f31d4e6c8589413166981 without rewriting history. Backend 35/35 and frontend 29/29 pass; current local browser auth/PDF/persistence/live-provider error handling and measured CPU experiment pass. Existing Vercel project episteme-ai was corrected from backend/FastAPI to root/Vite, npm ci, npm run build:web, dist. The API remains on episteme-ai-o85y. Root vercel.json supplies API-first routing and the SPA fallback. See [deployment verification](docs/deployment-progress-2026-12-07.md) for the final deployed commit and public workflow outcome.
+
 ## Repair verification: 7 December 2026
 
 Repaired backend env-file selection, persisted PostgreSQL role-password mismatch, missing AI settings in the paper worker, backend secret/data image inclusion, and Windows runtime extraction packaging path. Existing volumes/accounts/uploads retained. Docker is available; migrations reach `0014_agent_learning`. Production build, 29 frontend tests, existing 31 backend tests and four added environment tests pass.
