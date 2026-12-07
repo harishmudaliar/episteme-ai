@@ -7,7 +7,7 @@ from .models import User
 
 EMAIL = 'demo@example.org'
 LEGACY_EMAIL = 'demo@episteme.local'
-PASSWORD = os.getenv('DEMO_PASSWORD', 'EpistemeDemo!2026')
+PASSWORD = os.getenv('DEMO_PASSWORD', '').strip()
 
 def main():
     db = SessionLocal()
@@ -22,6 +22,8 @@ def main():
             db.commit()
             print(f'Updated the legacy demo email to {EMAIL}; the password was unchanged.')
             return
+        if len(PASSWORD) < 12:
+            raise RuntimeError('Set DEMO_PASSWORD to a unique password of at least 12 characters before creating the local demo account.')
         db.add(User(name='Demo Researcher', email=EMAIL, password_hash=password_hasher.hash(PASSWORD)))
         db.commit()
         print(f'Created {EMAIL}. Use the configured local demo password to sign in.')

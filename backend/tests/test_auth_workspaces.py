@@ -16,6 +16,7 @@ EXPERIMENT_DIR = Path(tempfile.gettempdir()) / f'episteme-experiment-{os.getpid(
 os.environ['DATABASE_URL'] = f'sqlite:///{DB_FILE.as_posix()}'
 os.environ['SOURCE_STORAGE_DIR'] = str(SOURCE_DIR)
 os.environ['EXPERIMENT_STORAGE_DIR'] = str(EXPERIMENT_DIR)
+os.environ.setdefault('DEMO_PASSWORD', 'TestOnlyDemoPass!9')
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
@@ -51,6 +52,17 @@ class AuthWorkspaceFlow(unittest.TestCase):
 
     def tearDown(self):
         self.owner.close(); self.viewer.close()
+
+    def test_health_checks_database_connectivity(self):
+        response = self.owner.get('/api/health')
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()['database'], 'connected')
+
+    def test_health_reports_missing_database_configuration(self):
+        with patch('app.db.SessionLocal', None):
+            response = self.owner.get('/api/health')
+        self.assertEqual(response.status_code, 503)
+        self.assertIn('Database unavailable', response.json()['detail'])
 
     def signup(self, client, name, email, password='ResearchPass!9'):
         return client.post('/api/auth/signup', json={'name': name, 'email': email, 'password': password, 'confirm_password': password})

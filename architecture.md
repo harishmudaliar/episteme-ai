@@ -8,7 +8,7 @@ Server settings prefer explicit `EPISTEME_ENV_FILE`, then `backend/.env`, then r
 
 React uses relative `/api`. Vite at 5173 and Nginx at 4173 reach the same API/database/workers. Nginx serves nested frontend routes and forwards API requests before fallback. Packaged Electron serves bundled files through loopback and proxies to the same backend. Packaging uses the installed lockfile runtime to avoid a Windows archive-extraction lock.
 
-The old Vercel domain currently serves FastAPI, with `/` 404 and auth/database 503. `vercel.web.json` prepares a separate Vite frontend with an API-first rewrite to that preserved backend. Hosted ownership/settings/DB/workers/storage and HTTPS sessions remain unverified without deployment access. The latest key authenticates and lists the configured model; completions return HTTP 402 (provider credits/billing). See [current results and actions](docs/repair-progress-2026-12-07.md); historical unavailable-Docker statements below do not describe the current local stack.
+The current Vercel alias serves the React app and nested route fallback. Its `/api/health` route has responded 200 while production sign-up returned database-unavailable 503. The old health response checked no database; it now performs `SELECT 1`. Vercel Functions are not the durable backend for this product: source files and experiment artifacts use filesystem paths, and PDF/paper and experiment jobs require two persistent workers. Use a persistent Docker host with PostgreSQL and shared source/experiment volumes for the complete workflow; see `DEPLOYMENT.md`. The production DB URL and persistent API host still require owner configuration. The latest provider key authenticated and listed the configured model; completions returned HTTP 402 (provider credits/billing). Historical deployment notes below retain their original dates and are not current live results.
 
 ## Electron, web release, and shared API
 
@@ -32,7 +32,7 @@ The browser target is a React single-page application; Electron provides the Win
 
 Compose keeps PostgreSQL as the durable source of truth and applies Alembic migrations before FastAPI starts. The API independently authorizes workspace routes. The ingestion worker and experiment worker are persistent services sharing their private source/experiment volumes with the API. The release web image contains only the compiled frontend; `.dockerignore` excludes environment files, local databases, temporary data, dependencies, and build output from the image build context. Provider credentials remain API-side configuration.
 
-### Release verification state
+### Historical release verification state (29 November 2026)
 
 The frontend production build, 18 frontend tests, 12 integrated backend tests (SQLite), Python compilation, and Compose configuration parse passed in the release pass. The full application was not started here because Docker Engine was unavailable and PostgreSQL did not accept local connections. Consequently the Nginx-to-API deployment, live PostgreSQL, long-running workers, end-to-end browser journey, and release screenshots remain unverified. The local computer-use runtime also failed to start, so this pass did not recapture browser screenshots. See the Phase 00–12 evidence matrix in `progress.md`.
 
@@ -85,7 +85,7 @@ Alembic revision `0002_sessions_roles` adds user names and server-managed sessio
 
 ### Recovery and demo account
 
-No recovery page or endpoint is exposed because no complete recovery provider is configured. Run `docker compose exec api python -m app.seed_demo` to create `demo@example.org`; the default local-only password is `EpistemeDemo!2026` and can be set with `DEMO_PASSWORD`. The seed command leaves existing accounts unchanged. Choose Open demo workspace after sign-in for fixture records.
+No recovery page or endpoint is exposed because no complete recovery provider is configured. For a local-only demo account, set a unique `DEMO_PASSWORD` of at least 12 characters before running `docker compose exec api python -m app.seed_demo`; no default password is shipped. The seed command leaves existing accounts unchanged. Choose Open demo workspace after sign-in for fixture records. Never seed this account in production.
 
 ### Verification
 

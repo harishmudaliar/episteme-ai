@@ -191,7 +191,11 @@ def user_out(user: User):
 
 
 @app.get('/api/health')
-def health(): return {'status': 'ok', 'service': 'episteme-ai'}
+def health(db: Session = Depends(get_db)):
+    # A process-only response hid the exact production failure: the function
+    # could serve health while every authenticated operation failed on DB I/O.
+    db.execute(select(1))
+    return {'status': 'ok', 'service': 'episteme-ai', 'database': 'connected'}
 
 
 @app.post('/api/auth/signup', status_code=201)
