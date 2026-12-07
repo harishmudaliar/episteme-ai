@@ -42,3 +42,8 @@ The new Electron NSIS x64 package installed and launched on Windows 11. A dispos
 
 Migration 0014 extends the team with role-specific feedback, typed provenance, conservative claim support and numeric context, graph review gating, selected-column diagnostics, compatible outcome adaptation and stale-reference handling. The fixed synthetic rubric improved 5/12→12/12 expected-behavior checks; 31 backend tests, 29 React tests and 12 actual UI/API/native PostgreSQL/worker checks passed. Full demo-stack restart and expanded mobile contracts were verified. Live Mistral still returned HTTP 402. [Detailed current progress and limitations](agent-accuracy-progress.md).
 
+
+
+## Repair follow-up: 7 December 2026
+
+The real Compose PostgreSQL/API/workers and production Nginx browser now pass disposable-account PDF extraction, persisted graph/citations, demo chat with follow-up/reopen, measured CPU experiments, failure/retry, export and account isolation. Migration head is 0014_agent_learning. The paper worker now receives the server AI settings; backend/.env is the default server secret source. Latest Mistral authentication/model-list checks pass, but completions return HTTP 402 (credits/billing); public Vercel auth returns database-unavailable 503 and its root serves FastAPI 404. These do not pass live/hosted acceptance. See [current client matrix, commands, evidence and exact blockers](repair-progress-2026-12-07.md). Earlier phase observations retain their historical scopes.

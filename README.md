@@ -4,38 +4,57 @@
 
 ResearchGraph for NavUtkarsh × Leo Hackathon, Problem Statement 03.
 
+## Current verification: 7 December 2026
+
+The preserved Docker/PostgreSQL stack now migrates to `0014_agent_learning`. Production Nginx web demo acceptance passes PDF extraction, persistence, cited analysis, saved chat, graph review, measured experiments, retry, export and account isolation. Latest Mistral authentication and model-list checks pass; completion requests remain blocked by HTTP 402 (provider credits/billing). The old Vercel URL serves FastAPI, with `/` returning 404 and signup/signin returning database-unavailable 503. No working public website is verified. See [current repair report, client results and deployment actions](docs/repair-progress-2026-12-07.md); earlier release records below are historical.
+
+Use `backend/.env` as the server secret source. API and paper worker receive `AI_PROVIDER`, `AI_MODEL`, and `AI_API_KEY`. Explicit process settings override file values; remove stale `AI_*`/`POSTGRES_*` overrides before restarting. Never put provider secrets in Vite variables.
+
+```powershell
+docker compose --env-file backend/.env up -d --build db api worker experiment-worker
+npm run dev
+# Website: http://127.0.0.1:5173; API: http://127.0.0.1:8001
+# Production website using the same backend:
+docker compose --env-file backend/.env --profile release up -d --build --no-deps web-release
+# Production website: http://127.0.0.1:4173
+```
+
+Stop standalone Vite before `npm run dev:electron`, which starts its own Vite process. `npm run package:win` builds the Windows installer using the lockfile's installed Electron runtime. `vercel.web.json` prepares a separate frontend project while preserving the existing API domain. It requires authenticated deployment access and working hosted database/workers/storage; see the repair report.
+
+The final verified installer is `release/windows-final/EPISTEME AI Setup 0.1.0.exe` (unsigned). It was built with `npm run package:win -- --config.directories.output=release/windows-final`, installed and tested with Vite stopped. Development and installed Electron both reopened the web account's workspace/PDF/chat, uploaded a new PDF, ran an approved measured experiment and exported its report. These checks used the labeled demo provider; successful live Mistral output remains blocked by credits/billing.
+
 ## Start locally (Windows PowerShell + Docker Compose)
 
 1. Install and start Docker Desktop with its Linux container engine.
-2. From the repository root, copy `.env.example` to `.env`. Replace `POSTGRES_PASSWORD` with a local value. The supplied demo password is for disposable local use; change it if you share the local environment.
-3. Run `docker compose up --build`.
-4. Open <http://localhost:5173>. The API docs are at <http://localhost:8000/docs>.
+2. On first setup only, copy `.env.example` to `backend/.env`. Preserve an existing `backend/.env` and database volume. The password must match the existing PostgreSQL role; changing a Compose variable does not change a role stored in a volume. The current repair report documents local password synchronization without a database reset.
+3. Run `docker compose --env-file backend/.env up --build`.
+4. Open <http://localhost:5173>. The API docs are at <http://127.0.0.1:8001/docs>.
 5. Register at `/sign-up`, sign in at `/sign-in`, create a workspace, upload a readable PDF paper, and add a research question. After ingestion is ready, choose **Run agents · Demo provider** to execute the Controller → Reader → Organizer review. Inspect cited stored excerpts and proposed links in Activity; accept, edit, or dismiss each proposal. Accepted links are saved graph edges, while dismissed proposals never change the graph. In Runs, generate a clustering plan for the demo dataset or a saved CSV version, review the exact version and settings, then choose **Approve and run**. Follow the run through queued/running to results; inspect metrics, plot, configuration, and logs.
 
 PowerShell commands:
 
 ```powershell
-Copy-Item .env.example .env
-# Edit .env and set a local PostgreSQL password; optionally change the demo password.
-docker compose up --build
+if (-not (Test-Path backend/.env)) { Copy-Item .env.example backend/.env }
+# Edit backend/.env on first setup; keep existing secrets and database volumes.
+docker compose --env-file backend/.env up --build
 # Stop with Ctrl+C, or run this from another PowerShell window:
-docker compose down
+docker compose --env-file backend/.env down
 ```
 
-The named PostgreSQL volume preserves application data across container restarts. `docker compose down -v` removes that database volume and deletes saved state.
+The named PostgreSQL volume preserves application data across container restarts. `docker compose --env-file backend/.env down -v` removes that database volume and deletes saved state.
 
 ## Web and Electron release
 
 ### Verified service startup
 
-For the normal local development stack, keep the existing `.env` and database volume. From Windows PowerShell at the repository root:
+For the normal local development stack, keep the existing `backend/.env` and database volume. From Windows PowerShell at the repository root:
 
 ```powershell
 npm ci
-docker compose up --build
+docker compose --env-file backend/.env up --build
 ```
 
-Open `http://localhost:5173`. Compose starts PostgreSQL, FastAPI, the ingestion worker, and the experiment worker; Vite proxies `/api` to FastAPI. To start only the backend services for local frontend/Electron development, use `docker compose up -d --build db api worker experiment-worker` and then `npm run dev` or `npm run dev:electron`. The backend is available at `http://127.0.0.1:8001`.
+Open `http://localhost:5173`. Compose starts PostgreSQL, FastAPI, the ingestion worker, and the experiment worker; Vite proxies `/api` to FastAPI. To start only the backend services for local frontend/Electron development, use `docker compose --env-file backend/.env up -d --build db api worker experiment-worker` and then `npm run dev` or `npm run dev:electron`. The backend is available at `http://127.0.0.1:8001`.
 
 If Docker Desktop is not running, the native Windows launcher supports a separate disposable synthetic PostgreSQL cluster without overwriting `.env` or the configured database:
 
@@ -48,7 +67,7 @@ This starts the API, both workers, and Vite at `http://127.0.0.1:5174`; API is `
 
 ### Web release
 
-`npm run dev` starts Vite development at port 5173. `npm run build:web` runs the TypeScript project build and writes the production app to `dist/`. `npm run preview` serves it at port 4173 and proxies `/api` to `EPISTEME_API_TARGET` (default `http://127.0.0.1:8001`). For production-style hosting, `docker compose --profile release up --build db api worker experiment-worker web-release` serves the app at `http://localhost:4173`; Nginx serves the SPA and forwards `/api/` to FastAPI, so nested React routes refresh correctly without exposing database credentials to the browser.
+`npm run dev` starts Vite development at port 5173. `npm run build:web` runs the TypeScript project build and writes the production app to `dist/`. `npm run preview` serves it at port 4173 and proxies `/api` to `EPISTEME_API_TARGET` (default `http://127.0.0.1:8001`). For production-style hosting, `docker compose --env-file backend/.env --profile release up --build db api worker experiment-worker web-release` serves the app at `http://localhost:4173`; Nginx serves the SPA and forwards `/api/` to FastAPI, so nested React routes refresh correctly without exposing database credentials to the browser.
 
 For a hosted deployment, publish the web build behind HTTPS and route same-origin `/api/` requests to the FastAPI service. Configure `CORS_ORIGINS` for any direct browser/API origins. Keep `COOKIE_SECURE=true` behind HTTPS. Provider keys and database credentials stay on the API.
 
@@ -60,7 +79,7 @@ The desktop app requires a reachable FastAPI deployment with PostgreSQL and the 
 
 The app enables context isolation, sandboxing, and disabled renderer Node integration. The preload exposes no APIs because the shared interface needs only browser APIs. Internal app navigation stays local; HTTP(S) links open externally. File selection, PDF/CSV uploads, downloads, and Markdown export use Chromium browser APIs. Sessions belong to the backend and can be revoked by signing out; signing into the same account in web and desktop opens the same server-side workspaces and conversations.
 
-If the API cannot be reached, the app shows a Retry screen with the backend startup command. If API requests work but workers are stopped, accepted work remains queued until the corresponding worker starts; run `docker compose logs -f worker experiment-worker` to inspect worker health. The installer is not code-signed in this release; Windows SmartScreen may show an unverified-publisher warning.
+If the API cannot be reached, the app shows a Retry screen with the backend startup command. If API requests work but workers are stopped, accepted work remains queued until the corresponding worker starts; run `docker compose --env-file backend/.env logs -f worker experiment-worker` to inspect worker health. The installer is not code-signed in this release; Windows SmartScreen may show an unverified-publisher warning.
 
 ### Signup-to-export demo
 
@@ -89,7 +108,7 @@ Node title, content, type, and canvas coordinates are saved through workspace-sc
 
 Open **Sources ? Add source** to add an uploaded PDF paper, paper URL or DOI reference, webpage reference, repository URL, or CSV dataset. Repository links are stored as references; the app does not clone repositories or fetch arbitrary URLs. Enter title, authors, year, venue, notes, and tags manually when needed. Source records are linked to graph nodes and appear on Graph; use **Show on graph** from the source inspector.
 
-Uploads are private workspace-scoped files on the shared `episteme_sources` Compose volume. PostgreSQL stores source metadata, statuses, passage rows, dataset versions, and persistent ingestion jobs. The API and worker share the mounted storage directory; uploaded bytes are not served as public static files. PDF uploads are limited to 20 MB and 500 pages, with bounded per-page and total text extraction. Readable passages retain their exact PDF page number and are searchable in Sources. Scanned, damaged, or textless PDFs show a clear extraction error and can be retried. CSV uploads are limited to 8 MB, 50 columns, and 5,000 sampled rows; inspectors show inferred column types and a 20-row preview. The CSV inspector can add another immutable dataset version while preserving prior files, previews, and SHA-256 fingerprints. Phase 05 plan proposals pin the selected CSV version and fingerprint; the separate legacy what-if queue snapshots the latest workspace dataset versions. Container volume removal with `docker compose down -v` removes both database records and uploaded files.
+Uploads are private workspace-scoped files on the shared `episteme_sources` Compose volume. PostgreSQL stores source metadata, statuses, passage rows, dataset versions, and persistent ingestion jobs. The API and worker share the mounted storage directory; uploaded bytes are not served as public static files. PDF uploads are limited to 20 MB and 500 pages, with bounded per-page and total text extraction. Readable passages retain their exact PDF page number and are searchable in Sources. Scanned, damaged, or textless PDFs show a clear extraction error and can be retried. CSV uploads are limited to 8 MB, 50 columns, and 5,000 sampled rows; inspectors show inferred column types and a 20-row preview. The CSV inspector can add another immutable dataset version while preserving prior files, previews, and SHA-256 fingerprints. Phase 05 plan proposals pin the selected CSV version and fingerprint; the separate legacy what-if queue snapshots the latest workspace dataset versions. Container volume removal with `docker compose --env-file backend/.env down -v` removes both database records and uploaded files.
 
 **Verified upload flow:** run the app, open a workspace, select Sources ? Add source ? Upload PDF paper, select a text PDF, and add it. The record appears with its ingestion state; after the worker finishes, open it, search a phrase, and inspect the matching page excerpt. For CSV, choose CSV dataset and inspect the columns, inferred types, preview, version, and fingerprint. The backend integration test exercises a generated two-page PDF (a search hit on page 2), an empty scanned PDF failure followed by retry, CSV preview and fingerprint creation, invalid extension rejection, and cross-workspace source isolation.
 
@@ -101,7 +120,7 @@ Suggested connections appear as dashed amber graph edges and in **Activity & age
 
 **Demo mode:** `AGENT_PROVIDER=demo` is the default and is explicitly labeled **Demo provider** in the UI and saved review. It uses deterministic local fixtures, needs no provider credentials, and does not send workspace data externally.
 
-**Live provider:** configure the API service with `AGENT_PROVIDER=openai-compatible`, `LIVE_PROVIDER_URL` (full OpenAI-compatible chat-completions endpoint), `LIVE_PROVIDER_API_KEY`, and `LIVE_PROVIDER_MODEL`. Compose reads these from `.env`; `.env.example` keeps the live values empty and demo mode selected. Use HTTPS for remote endpoints; HTTP is accepted only for localhost development. The backend sends task-scoped JSON to the configured endpoint and validates each JSON response against the task's Pydantic output model. No provider SDK is required. Do not commit provider credentials.
+**Live provider:** configure the API service with `AGENT_PROVIDER=openai-compatible`, `LIVE_PROVIDER_URL` (full OpenAI-compatible chat-completions endpoint), `LIVE_PROVIDER_API_KEY`, and `LIVE_PROVIDER_MODEL`. Compose reads these with `--env-file backend/.env`; `.env.example` keeps the live values empty and demo mode selected. Use HTTPS for remote endpoints; HTTP is accepted only for localhost development. The backend sends task-scoped JSON to the configured endpoint and validates each JSON response against the task's Pydantic output model. No provider SDK is required. Do not commit provider credentials.
 
 ## Clustering plan approval (Phase 05)
 
@@ -121,7 +140,7 @@ Plan endpoints (all workspace-scoped under `/api/workspaces/{wid}/experiments`):
 
 ## Experiment execution and results (Phase 06)
 
-Compose runs two separate workers: `worker` handles source ingestion and legacy jobs; `experiment-worker` claims only approved experiment runs from PostgreSQL. `docker compose up --build` starts both after the API has applied migrations. The experiment-worker restarts unless explicitly stopped, then reclaims runs whose persisted leases expire. Inspect execution with `docker compose logs -f experiment-worker`. The experiment worker supports only registered template versions; currently this is K-means clustering v1.
+Compose runs two separate workers: `worker` handles source ingestion and legacy jobs; `experiment-worker` claims only approved experiment runs from PostgreSQL. `docker compose --env-file backend/.env up --build` starts both after the API has applied migrations. The experiment-worker restarts unless explicitly stopped, then reclaims runs whose persisted leases expire. Inspect execution with `docker compose --env-file backend/.env logs -f experiment-worker`. The experiment worker supports only registered template versions; currently this is K-means clustering v1.
 
 The worker claims work with PostgreSQL row locks and `SKIP LOCKED`, writes a lease and worker ID, and marks the run `running`. Expired running leases are reclaimed after interruption. Terminal states are `succeeded`, `failed`, and `cancelled`; cancel is available for queued/running runs to workspace editors/owners. Computation runs in a killable child process with a strict wall-clock timeout. `EXPERIMENT_MAX_RUNTIME_SECONDS` defaults to 120 seconds and accepts 1–900. Other limits: CSV input ≤8 MB, at most 5,000 sampled rows and 50 selected numeric features, K-means `n_init=10`/`max_iter=300`, and one BLAS/OpenMP thread. Silhouette uses a deterministic sample of at most 1,000 rows when needed and is calculated only when the observed labels satisfy its cluster-count prerequisites; otherwise details explain why it is unavailable. The other requested metrics likewise show prerequisite failures instead of fabricated scores.
 
@@ -129,7 +148,7 @@ Each successful run records the immutable plan/revision, question, dataset versi
 
 Artifacts live in the private `episteme_experiments` Compose volume shared by API and experiment worker. Run details, logs, cancellation, and artifact download use workspace-scoped endpoints and membership checks; artifact paths are resolved beneath the private storage root. The browser never receives a filesystem path.
 
-**Test the workflow:** run `docker compose up --build`, sign in, open a workspace with a question and either a ready CSV or the demo dataset, go to Runs, generate and approve the clustering proposal, then wait for the worker. Select **View results** to inspect the actual score, plot, run configuration, timestamps, dependency versions, and logs. Try **Cancel** while a run is queued/running. Worker startup is also configurable with `EXPERIMENT_MAX_RUNTIME_SECONDS` in `.env`; restart Compose after changing it.
+**Test the workflow:** run `docker compose --env-file backend/.env up --build`, sign in, open a workspace with a question and either a ready CSV or the demo dataset, go to Runs, generate and approve the clustering proposal, then wait for the worker. Select **View results** to inspect the actual score, plot, run configuration, timestamps, dependency versions, and logs. Try **Cancel** while a run is queued/running. Worker startup is also configurable with `EXPERIMENT_MAX_RUNTIME_SECONDS` in `.env`; restart Compose after changing it.
 
 ## What-if variants and failure recovery (Phase 07)
 
@@ -153,7 +172,7 @@ Phase 07 endpoints (workspace-scoped under `/api/workspaces/{wid}/experiments`):
 After the API and database are running, seed a local demo account:
 
 ```powershell
-docker compose exec api python -m app.seed_demo
+docker compose --env-file backend/.env exec api python -m app.seed_demo
 ```
 
 Sign in with `demo@example.org` and the `DEMO_PASSWORD` in `.env.example` (`EpistemeDemo!2026` by default). The reserved example.org address passes the same email validation as normal sign-in. The seed command is idempotent, does not reset or print an existing account password, and migrates the former `demo@episteme.local` seed address without changing its password. From the workspace picker, choose **Open demo workspace** to create the explicit fixture workspace. This account and password are local-only convenience credentials; change or remove them before sharing a running environment.
@@ -195,14 +214,14 @@ npm test
 Push-Location backend
 python -m unittest discover -s tests -v
 Pop-Location
-docker compose config --quiet
+docker compose --env-file backend/.env config --quiet
 ```
 
-Phase 04 verification: `npm run build` passes; `npm test -- --reporter=dot` passes (10 UI tests), including proposal acceptance/dismissal/edit UI behavior; `python -m unittest discover -s tests -v` passes (4 backend integration tests), applying migration `0005_agent_reviews`. The review integration test verifies demo output and stored excerpt citations, acceptance persisting a graph edge, dismissal leaving it unchanged, edit history, insufficient evidence, invalid excerpt rejection, and a persisted provider-error state. `docker compose config --quiet` passes. A live external provider call and PostgreSQL Compose runtime remain unverified in this environment.
+Phase 04 verification: `npm run build` passes; `npm test -- --reporter=dot` passes (10 UI tests), including proposal acceptance/dismissal/edit UI behavior; `python -m unittest discover -s tests -v` passes (4 backend integration tests), applying migration `0005_agent_reviews`. The review integration test verifies demo output and stored excerpt citations, acceptance persisting a graph edge, dismissal leaving it unchanged, edit history, insufficient evidence, invalid excerpt rejection, and a persisted provider-error state. `docker compose --env-file backend/.env config --quiet` passes. A live external provider call and PostgreSQL Compose runtime remain unverified in this environment.
 
 Phase 05 verification: `npm run build` passed; `npm test -- --reporter=dot` passed (11 UI tests), including the Runs-screen CSV version selection, fingerprint review, new revision edit, approval, and visible queued state. `python -m unittest discover -s tests -v` passed (5 backend integration tests), applying migration `0006_experiment_plans`; assertions verify request-changes/reject do not queue, approval queues exactly one run, concurrent repeated approval remains idempotent, approved configuration is frozen, and configuration edits create a new revision. PostgreSQL runtime was unverified at the end of Phase 05; Phase 06 execution verification is summarized below.
 
-Phase 06 verification: `npm run build` passes; `npm test -- --reporter=dot` passes (12 UI tests), including result score, configuration, dependency versions, plot link/PCA labeling, logs, and graph links. `python -m unittest discover -s tests -v` passes (8 backend integration tests), applying migration `0007_experiment_execution`; a real approved K-means run produces a silhouette score and SVG plot, an expired worker lease is recovered without duplicate artifacts, a tampered CSV fails on fingerprint mismatch, active cancellation prevents publication, a one-second test deadline terminates a sleeping child process, and nonmembers cannot read logs or artifacts. `python -m compileall -q backend` and `docker compose config --quiet` pass. The worker integration tests execute against SQLite; PostgreSQL Compose runtime was not available and remains unverified.
+Phase 06 verification: `npm run build` passes; `npm test -- --reporter=dot` passes (12 UI tests), including result score, configuration, dependency versions, plot link/PCA labeling, logs, and graph links. `python -m unittest discover -s tests -v` passes (8 backend integration tests), applying migration `0007_experiment_execution`; a real approved K-means run produces a silhouette score and SVG plot, an expired worker lease is recovered without duplicate artifacts, a tampered CSV fails on fingerprint mismatch, active cancellation prevents publication, a one-second test deadline terminates a sleeping child process, and nonmembers cannot read logs or artifacts. `python -m compileall -q backend` and `docker compose --env-file backend/.env config --quiet` pass. The worker integration tests execute against SQLite; PostgreSQL Compose runtime was not available and remains unverified.
 
 ## Design source
 
@@ -237,7 +256,7 @@ Phase 09 workspace endpoints:
 
 Migration `0010_report_snapshots` persists immutable Markdown, selected options, creator, state, timestamps, and a unique nullable token hash. Run the normal Alembic-upgrading API startup; no additional provider or environment setup is required.
 
-**Phase 09 verification:** `npm run build` passed; `npm test -- --reporter=dot` passed (17 UI tests), including preview selection, publish-after-review, signed-out snapshot rendering with `credentials: omit`, and revoked-link state. The focused backend integration test passed against SQLite after applying migrations through `0010_report_snapshots`; it verifies saved run/dataset references and actual metric values, selectable notes and fields, exclusion of upload paths/excerpts/logs/artifacts, owner-only publication/revocation, hashed tokens, signed-out scope, immutable snapshots, and post-revocation denial. `python -m compileall -q backend` and `docker compose config --quiet` passed. A full backend discovery run passed 10 of 11 tests; the existing simultaneous plan-approval SQLite test errored on its unique run-per-plan constraint. Live PostgreSQL behavior remains unverified because Docker is unavailable.
+**Phase 09 verification:** `npm run build` passed; `npm test -- --reporter=dot` passed (17 UI tests), including preview selection, publish-after-review, signed-out snapshot rendering with `credentials: omit`, and revoked-link state. The focused backend integration test passed against SQLite after applying migrations through `0010_report_snapshots`; it verifies saved run/dataset references and actual metric values, selectable notes and fields, exclusion of upload paths/excerpts/logs/artifacts, owner-only publication/revocation, hashed tokens, signed-out scope, immutable snapshots, and post-revocation denial. `python -m compileall -q backend` and `docker compose --env-file backend/.env config --quiet` passed. A full backend discovery run passed 10 of 11 tests; the existing simultaneous plan-approval SQLite test errored on its unique run-per-plan constraint. Live PostgreSQL behavior remains unverified because Docker is unavailable.
 
 ## Phase 10: Final screen map and responsive/accessibility pass
 
@@ -263,16 +282,16 @@ The release Compose profile adds an Nginx image that serves the compiled Vite ap
 ### Windows PowerShell release startup
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path backend/.env)) { Copy-Item .env.example backend/.env }
 # Set a unique POSTGRES_PASSWORD; keep live provider values empty for demo mode.
-docker compose --profile release up --build db api worker experiment-worker web-release
+docker compose --env-file backend/.env --profile release up --build db api worker experiment-worker web-release
 ```
 
-Open <http://localhost:4173>. The development workflow remains `docker compose up --build` and <http://localhost:5173>. Stop either stack with Ctrl+C or `docker compose down`; `docker compose down -v` deletes persistent database and file volumes. The API applies Alembic migrations before serving. The local seeded account is `demo@example.org` with the `DEMO_PASSWORD` value (default `EpistemeDemo!2026`); create it once with `docker compose exec api python -m app.seed_demo`. Sign in, select **Open demo workspace**, and follow the Sources → Graph → agent review → Runs → approved experiment → Export path. Newly created workspaces start empty. Demo research-agent output is fixture-based and labeled; the synthetic clustering dataset is deterministic, local CPU output, not scientific evidence.
+Open <http://localhost:4173>. The development workflow remains `docker compose --env-file backend/.env up --build` and <http://localhost:5173>. Stop either stack with Ctrl+C or `docker compose --env-file backend/.env down`; `docker compose --env-file backend/.env down -v` deletes persistent database and file volumes. The API applies Alembic migrations before serving. The local seeded account is `demo@example.org` with the `DEMO_PASSWORD` value (default `EpistemeDemo!2026`); create it once with `docker compose --env-file backend/.env exec api python -m app.seed_demo`. Sign in, select **Open demo workspace**, and follow the Sources → Graph → agent review → Runs → approved experiment → Export path. Newly created workspaces start empty. Demo research-agent output is fixture-based and labeled; the synthetic clustering dataset is deterministic, local CPU output, not scientific evidence.
 
 ### Release checks and current limits
 
-`npm run build` passed with a 503.94 kB minified JavaScript chunk advisory. `npm test -- --reporter=dot` passed 18 tests. From `backend`, `python -m unittest discover -s tests -v` passed all 12 integration tests on SQLite through migration `0010_report_snapshots`; `python -m compileall -q backend` and `docker compose config --quiet` passed. The experiment timeout and recovery tests passed after replacing multiprocessing-pipe IPC with a killable subprocess and short-lived JSON request/result files. This local run did not exercise PostgreSQL, Docker image builds, Nginx routing, or the persistent worker containers: Docker Engine was unavailable and the local PostgreSQL service had no reachable listener. Browser automation could not be started in this release environment. See the evidence matrix and blocked checks in [progress.md](progress.md).
+`npm run build` passed with a 503.94 kB minified JavaScript chunk advisory. `npm test -- --reporter=dot` passed 18 tests. From `backend`, `python -m unittest discover -s tests -v` passed all 12 integration tests on SQLite through migration `0010_report_snapshots`; `python -m compileall -q backend` and `docker compose --env-file backend/.env config --quiet` passed. The experiment timeout and recovery tests passed after replacing multiprocessing-pipe IPC with a killable subprocess and short-lived JSON request/result files. This local run did not exercise PostgreSQL, Docker image builds, Nginx routing, or the persistent worker containers: Docker Engine was unavailable and the local PostgreSQL service had no reachable listener. Browser automation could not be started in this release environment. See the evidence matrix and blocked checks in [progress.md](progress.md).
 
 The verified demo CPU computation used 120 deterministic synthetic rows, K-means (k=3, seed 17), and measured silhouette 0.8162, Calinski–Harabasz 1062.9277, and Davies–Bouldin 0.2497. These values describe the synthetic fixture only. A seven-slide content outline is at [submission/phase11-12-deck-outline.md](submission/phase11-12-deck-outline.md); it is not a final screenshot-backed deck.
 
@@ -301,7 +320,7 @@ AI_MODEL=mistral-small-2603
 AI_API_KEY=<your server-side secret>
 ```
 
-Use `AI_PROVIDER=demo` for clearly labeled extractive fixtures; demo does not simulate a reasoning model. The server adapter uses Mistral's [chat completions API and JSON output](https://docs.mistral.ai/api/endpoint/chat). Agent graph reviews retain their existing `AGENT_PROVIDER` settings. Compose reads these values from the root `.env` and passes the AI settings only to the API service. For native local startup, set environment variables or load `backend/.env` before starting the API; merely having that file on disk does not load it. Apply `alembic upgrade head` from `backend` before starting the changed API. Set a working `DATABASE_URL`, or use `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, and optional `POSTGRES_HOST`/`POSTGRES_PORT` for the local connection fallback. `DATABASE_URL` takes precedence. Never commit real keys or connection strings.
+Use `AI_PROVIDER=demo` for clearly labeled extractive fixtures; demo does not simulate a reasoning model. The server adapter uses Mistral's [chat completions API and JSON output](https://docs.mistral.ai/api/endpoint/chat). Agent graph reviews retain their existing `AGENT_PROVIDER` settings. Invoke Compose with `--env-file backend/.env`; it passes AI settings to both the API and paper worker. Native startup and direct backend imports automatically load `backend/.env` by default. Direct process/Compose overrides take precedence; the native launcher makes its selected env file authoritative for child processes. Apply `alembic upgrade head` from `backend` before starting the changed API. Set a working `DATABASE_URL`, or use `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, and optional `POSTGRES_HOST`/`POSTGRES_PORT` for the local connection fallback. `DATABASE_URL` takes precedence. Never commit real keys or connection strings.
 
 HTTP 402 means the provider account needs its credits/billing checked; 401/403 indicates rejected credentials or model access; 429 is retryable rate limiting. Other provider/network failures keep the question intact and display a safe retry message without provider response bodies or secrets. Local acceptance details and remaining release gates are recorded in [Phase 10A progress](docs/phase10a-progress.md). PostgreSQL and successful live Mistral completion must still pass the release matrix before claiming production acceptance.
 # AI Research Agent Team and Experiment Learning

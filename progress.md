@@ -1,5 +1,15 @@
 # Progress
 
+## Repair verification: 7 December 2026
+
+Repaired backend env-file selection, persisted PostgreSQL role-password mismatch, missing AI settings in the paper worker, backend secret/data image inclusion, and Windows runtime extraction packaging path. Existing volumes/accounts/uploads retained. Docker is available; migrations reach `0014_agent_learning`. Production build, 29 frontend tests, existing 31 backend tests and four added environment tests pass.
+
+Production local Nginx browser demo acceptance passes UI auth/signout, workspace/session refresh, worker-backed PDFs and passages, cited key points/graph save, four-message saved chat, export and isolation. Research Team additionally passes accepted/dismissed graph proposals, Activity handoffs, measured CPU execution, controlled failure/diff/retry, rejection/no job, comparison warnings and desktop/mobile checks. Latest Mistral authentication/model-list checks pass; completions return HTTP 402 (credits/billing), so no live answer success is claimed. Public Vercel `/` is 404 and auth is database-unavailable 503. Deployment access is not connected.
+
+See [full commands, client matrix, evidence and blockers](docs/repair-progress-2026-12-07.md). Earlier phase/release entries remain historical evidence with their original scopes.
+
+Final unsigned installer `release/windows-final/EPISTEME AI Setup 0.1.0.exe` built and installed successfully. Development and installed Electron both passed the same-web-account workspace/PDF/chat reopen, new PDF extraction/refresh, UI-approved measured experiment and downloaded/opened Markdown. Installed acceptance ran with Vite stopped. API/worker restart retained the authenticated session and all compared source/entity/edge/chat/run records. Services were restored to Mistral mode and left running; authentication/model listing pass, live completion remains HTTP 402. `npm run dev:electron` was launched as the actual repository script.
+
 ## Phase 00 — Repository and design audit
 
 **Status:** Complete.

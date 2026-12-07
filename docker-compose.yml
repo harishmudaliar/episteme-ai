@@ -50,6 +50,13 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-episteme}
       POSTGRES_USER: ${POSTGRES_USER:-episteme}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-episteme-local}
+      AI_PROVIDER: ${AI_PROVIDER:-demo}
+      AI_MODEL: ${AI_MODEL:-mistral-small-2603}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AGENT_PROVIDER: ${AGENT_PROVIDER:-demo}
+      LIVE_PROVIDER_URL: ${LIVE_PROVIDER_URL:-}
+      LIVE_PROVIDER_API_KEY: ${LIVE_PROVIDER_API_KEY:-}
+      LIVE_PROVIDER_MODEL: ${LIVE_PROVIDER_MODEL:-}
       SOURCE_STORAGE_DIR: /data/sources
     volumes: ["episteme_sources:/data/sources"]
     depends_on: {api: {condition: service_healthy}}

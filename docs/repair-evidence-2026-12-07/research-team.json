@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-07T02:08:58.192Z",
+  "provider": "demo fixtures",
+  "database": "Configured PostgreSQL; disposable acceptance workspace",
+  "checks": [
+    "Uploaded three synthetic PDFs through Sources UI; ingestion worker extracted both pages.",
+    "Started workflow through UI; persisted Paper and Graph handoffs survived reload and no experiment plan exists before graph review.",
+    "Reviewed both-paper evidence, accepted one method edge, rejected two proposals and saved graph learning decisions.",
+    "Approved via UI; real CPU metrics, private plot and four handoffs saved. Repeated approval queued one run.",
+    "UI edited drop_rows plan, approved supported failure, displayed exact diff, then approved successful mean-imputation retry.",
+    "Later proposal cited the proven retry in UI; rejecting it queued no job.",
+    "Completed comparison explicitly flags different datasets and random seeds; paper metrics remain separate.",
+    "Desktop and mobile UI rendered without runtime errors or horizontal page overflow.",
+    "Another authenticated account cannot access workflows, runs or experiment memory."
+  ],
+  "workspace_id": "8cecf473-b19e-4f97-b498-7f29a2851c75",
+  "workflow_id": "59310bba-dcda-40bc-b07c-4cea5487d472",
+  "baseline_run_id": "f8207553-462d-4a4e-8078-a03e17e86bd8",
+  "baseline_metrics": {
+    "silhouette": {
+      "value": 0.8161921284303342,
+      "available": true,
+      "sample_size": 120,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 1062.9276852364605,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.2497396695947527,
+      "available": true,
+      "reason": null
+    }
+  },
+  "failed_run_id": "7f0f6fa5-0830-42c7-aae8-09773f060940",
+  "retry_run_id": "ddc7b065-1e5e-4883-895c-1b8f560e8eb0",
+  "retry_metrics": {
+    "silhouette": {
+      "value": 0.49584534878458797,
+      "available": true,
+      "sample_size": 10,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 10.250000000000002,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.24886210961543456,
+      "available": true,
+      "reason": null
+    }
+  },
+  "comparison": {
+    "comparable": false,
+    "statement_type": "locally_measured",
+    "uncertainty": "No repeated-seed uncertainty estimate or statistical significance is established by this pair.",
+    "ranking": null,
+    "baseline_run_id": "f8207553-462d-4a4e-8078-a03e17e86bd8",
+    "variant_run_id": "5602f744-d715-42ea-b2ef-b84920d70936",
+    "baseline_configuration": {
+      "dataset_mode": "demo",
+      "dataset_version_id": null,
+      "feature_columns": [
+        "feature_1",
+        "feature_2"
+      ],
+      "preprocessing": "standardize",
+      "missing_value_strategy": "mean_impute",
+      "method": "kmeans",
+      "cluster_count": 3,
+      "random_seed": 17,
+      "evaluation_metrics": [
+        "silhouette",
+        "calinski_harabasz",
+        "davies_bouldin"
+      ]
+    },
+    "variant_configuration": {
+      "dataset_mode": "csv_version",
+      "dataset_version_id": "84aa4038-b7f5-4a6a-a471-eaf3cbbb25a5",
+      "feature_columns": [
+        "a",
+        "b"
+      ],
+      "preprocessing": "standardize",
+      "missing_value_strategy": "mean_impute",
+      "method": "kmeans",
+      "cluster_count": 3,
+      "random_seed": 23,
+      "evaluation_metrics": [
+        "silhouette",
+        "calinski_harabasz",
+        "davies_bouldin"
+      ]
+    },
+    "changed_settings": {
+      "dataset_mode": {
+        "baseline": "demo",
+        "variant": "csv_version"
+      },
+      "dataset_version_id": {
+        "baseline": null,
+        "variant": "84aa4038-b7f5-4a6a-a471-eaf3cbbb25a5"
+      },
+      "feature_columns": {
+        "baseline": [
+          "feature_1",
+          "feature_2"
+        ],
+        "variant": [
+          "a",
+          "b"
+        ]
+      },
+      "random_seed": {
+        "baseline": 17,
+        "variant": 23
+      }
+    },
+    "baseline_dataset": {
+      "id": "demo:clustering-v1",
+      "mode": "demo",
+      "title": "Synthetic clustering demo dataset",
+      "version": 1,
+      "fingerprint": "fixture-clustering-v1",
+      "row_count": 120,
+      "columns": [
+        {
+          "name": "feature_1",
+          "type": "number"
+        },
+        {
+          "name": "feature_2",
+          "type": "number"
+        }
+      ]
+    },
+    "variant_dataset": {
+      "id": "84aa4038-b7f5-4a6a-a471-eaf3cbbb25a5",
+      "mode": "csv_version",
+      "dataset_version_id": "84aa4038-b7f5-4a6a-a471-eaf3cbbb25a5",
+      "source_id": "f676e56d-ad38-4e4a-b6ce-8a46f8dce8b8",
+      "title": "Sparse synthetic retry dataset",
+      "file_name": "sparse.csv",
+      "version": 1,
+      "fingerprint": "c7bfb62ee49097f70a6177e3b2d3ab47568218bcbe0cedc67be5423d59298eb1",
+      "row_count": 10,
+      "columns": [
+        {
+          "name": "a",
+          "type": "integer"
+        },
+        {
+          "name": "b",
+          "type": "integer"
+        }
+      ],
+      "diagnostics": {
+        "missing_cells": 8,
+        "complete_numeric_rows": 2,
+        "numeric_missing_rows": {
+          "a": [],
+          "b": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "inspected_rows": 10
+      }
+    },
+    "dataset_changed": true,
+    "interpretation_notes": [
+      "Incompatible evaluation conditions: descriptive values are shown, but a performance ranking is withheld.",
+      "These are locally measured unsupervised internal metrics on usable rows, with no train/test split. Differences do not establish causation; controlled reruns with one changed parameter and repeated seeds are needed.",
+      "Random seeds differ; initialization and silhouette sampling may differ.",
+      "Dataset version or fingerprint differs; score differences may reflect changed observations, not only model settings.",
+      "Feature columns differ; the runs use different input dimensions.",
+      "calinski_harabasz: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld.",
+      "davies_bouldin: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld.",
+      "silhouette: dataset/protocol, metric units, definition or evaluation sample differs; ranking is withheld."
+    ],
+    "metrics": {
+      "calinski_harabasz": {
+        "baseline": 1062.9276852364605,
+        "variant": 10.250000000000002,
+        "difference": -1052.67768524,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      },
+      "davies_bouldin": {
+        "baseline": 0.2497396695947527,
+        "variant": 0.24886210961543456,
+        "difference": -0.00087756,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      },
+      "silhouette": {
+        "baseline": 0.8161921284303342,
+        "variant": 0.49584534878458797,
+        "difference": -0.32034678,
+        "available": true,
+        "comparable": false,
+        "reason": null
+      }
+    }
+  }
+}

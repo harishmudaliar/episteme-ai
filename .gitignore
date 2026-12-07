@@ -1,5 +1,9 @@
 node_modules/
 dist/
+release/
+.vercel/
+.env.*
+!.env.example
 .env
 __pycache__/
 *.py[cod]
@@ -20,3 +24,6 @@ backend/data/team-demo*.json
 .cache/
 backend/data/local-demo-pg/
 backend/data/accuracy-demo*/
+
+# Local desktop captures can include titles of private user uploads.
+docs/repair-evidence-*/electron-*.png

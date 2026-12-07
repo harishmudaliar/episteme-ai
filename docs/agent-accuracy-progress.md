@@ -77,3 +77,8 @@ The existing configured PostgreSQL account still fails authentication. An explic
 The server's configured Mistral credential was reused for a minimal synthetic check and returned **HTTP 402**. [Sanitized provider result](agent-accuracy-evidence/provider.json). No live-agent accuracy, production Docker deployment, OCR/table reconstruction, general semantic entailment or broad benchmark percentage is claimed. No credentials/session tokens are stored in the checked-in evidence. Runtime database, temporary profile, logs and artifacts are ignored.
 
 The Windows Electron release follow-up built and installed the x64 package and verified disposable signup/sign-in, workspace creation and question persistence. The role-to-role paper, graph, experiment, evaluation, and learned recovery workflow was not repeated in the packaged app; see the release acceptance matrix in root `progress.md`.
+
+
+## Repair follow-up: 7 December 2026
+
+The real Compose PostgreSQL/API/workers and production Nginx browser now pass disposable-account PDF extraction, persisted graph/citations, demo chat with follow-up/reopen, measured CPU experiments, failure/retry, export and account isolation. Migration head is 0014_agent_learning. The paper worker now receives the server AI settings; backend/.env is the default server secret source. Latest Mistral authentication/model-list checks pass, but completions return HTTP 402 (credits/billing); public Vercel auth returns database-unavailable 503 and its root serves FastAPI 404. These do not pass live/hosted acceptance. See [current client matrix, commands, evidence and exact blockers](repair-progress-2026-12-07.md). Earlier phase observations retain their historical scopes.

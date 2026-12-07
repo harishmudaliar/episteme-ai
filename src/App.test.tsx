@@ -138,9 +138,9 @@ describe('report export and public share',()=>{
         previewCount++;
         return response({id:`snapshot-${previewCount}`,title:'Secure study — Research report',markdown});
       }
-      if(url.endsWith('/reports/snapshots/snapshot-2/publish')&&method==='POST')return response({id:'snapshot-2',state:'published',token:'unguessable-token-012345678901234567890123456789'});
+      if(url.endsWith('/reports/snapshots/snapshot-2/publish')&&method==='POST')return response({id:'snapshot-2',state:'published',token:'unguessable-token-syntheticabcdefghijklmnopqrstuvwxy'});
       if(url.endsWith('/reports/snapshots/preview')&&method==='POST')return response({id:'snapshot',markdown});
-      if(url.includes('/reports/snapshots/')&&url.endsWith('/publish')&&method==='POST')return response({id:'snapshot-2',state:'published',token:'unguessable-token-012345678901234567890123456789'});
+      if(url.includes('/reports/snapshots/')&&url.endsWith('/publish')&&method==='POST')return response({id:'snapshot-2',state:'published',token:'unguessable-token-syntheticabcdefghijklmnopqrstuvwxy'});
       if(url.endsWith('/entities')||url.endsWith('/activity')||url.endsWith('/edges')||url.endsWith('/memory')||url.endsWith('/sources')||url.endsWith('/agents/reviews')||url.endsWith('/proposals')||url.endsWith('/graph-views')||url.endsWith('/experiments/plans')||url.endsWith('/experiments/runs'))return response([]);
       if(url.endsWith('/agents/provider'))return response({provider:'demo',label:'Demo provider',ready:true});
       if(url.endsWith('/experiments/template'))return response({});
@@ -170,7 +170,7 @@ describe('report export and public share',()=>{
   });
 
   it('opens a signed-out shared report only through the public snapshot endpoint',async()=>{
-    const token='shareToken_012345678901234567890123456789012345';
+    const token='shareToken_syntheticabcdefghijklmnopqrstuvwxy';
     window.history.replaceState({},'','/share/'+token);
     const fetchMock=vi.fn(async(input:any,init:any={})=>{
       const url=String(input);
@@ -187,7 +187,7 @@ describe('report export and public share',()=>{
   });
 
   it('shows a useful state when a public share link was revoked',async()=>{
-    const token='revokedToken_012345678901234567890123456789012';
+    const token='revokedToken_syntheticabcdefghijklmnopqrstuvwxy';
     window.history.replaceState({},'','/share/'+token);
     vi.stubGlobal('fetch',vi.fn(async(input:any)=>String(input).endsWith(`/shared/${token}`)?response({detail:'Shared report not found'},404):response({detail:'Sign in required'},401)));
     render(<App/>);
@@ -428,7 +428,9 @@ describe('clustering plan approval workflow',()=>{
     await screen.findByRole('heading',{name:'Graph'});
     fireEvent.click(screen.getByRole('button',{name:/Runs/}));
     fireEvent.change(screen.getByRole('combobox',{name:'Proposal dataset'}),{target:{value:csvDataset.id}});
-    fireEvent.click(screen.getByRole('button',{name:'Generate proposal'}));
+    const generateProposal=screen.getByRole('button',{name:'Generate proposal'}) as HTMLButtonElement;
+    await waitFor(()=>expect(generateProposal.disabled).toBe(false));
+    fireEvent.click(generateProposal);
     expect(await screen.findByText(/Study measurements · CSV version 7/)).toBeTruthy();
     expect(screen.getAllByText(/sha256:abc123/)).toHaveLength(2);
     expect(JSON.parse(fetchMock.mock.calls.find(([url,init])=>String(url).endsWith('/experiments/plans/propose')&&(init as any)?.method==='POST')![1]!.body as string)).toMatchObject({dataset_mode:'csv_version',dataset_version_id:csvDataset.id});

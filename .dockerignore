@@ -3,6 +3,9 @@
 **/.env
 node_modules
 dist
+release
+.cache
+stitch_episteme_ai_researchgraph
 backend/.venv
 backend/__pycache__
 backend/**/__pycache__

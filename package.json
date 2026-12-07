@@ -30,6 +30,7 @@
   "main": "electron/main.cjs",
   "build": {
     "appId": "ai.episteme.researchgraph",
+    "electronDist": "node_modules/electron/dist",
     "productName": "EPISTEME AI",
     "directories": { "output": "release/windows" },
     "files": ["dist/**/*", "electron/**/*", "package.json"],

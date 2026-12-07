@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07T02:08:59.070Z",
+  "client": "web",
+  "origin": "http://127.0.0.1:4173",
+  "provider": "demo",
+  "checks": [
+    "UI signup, sign-in, workspace creation and authenticated refresh passed.",
+    "PDF uploaded through UI, processed by worker and persisted after refresh.",
+    "Demo analysis, exact stored citation opening and saving a key point passed.",
+    "Source-grounded chat, follow-up and reopening four persisted messages passed.",
+    "Export downloaded and opened as Markdown for the saved workspace (private PDF excerpts excluded).",
+    "Second-account workspace, paper, chat and run access denied.",
+    "Sign-out revoked the session and protected route required sign-in."
+  ],
+  "errors": [],
+  "workspace_id": "677b5888-765c-4e05-9eab-f9a250b0472c",
+  "source_id": "284174b6-73be-4673-a896-634a481fe005",
+  "analysis_status": "completed",
+  "analysis_error": "",
+  "conversation_id": "505d775c-03e0-418d-877c-6b2c3452487b",
+  "chat_status": "complete",
+  "chat_error": "",
+  "status": "passed"
+}

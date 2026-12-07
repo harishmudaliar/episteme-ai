@@ -15,7 +15,7 @@ const email=`team-${Date.now()}@example.org`,password='SyntheticDemo!2026';
 const setup=await request.newContext({baseURL:origin});
 const signup=await setup.post('/api/auth/signup',{data:{name:'Team verification',email,password,confirm_password:password}});
 assert.equal(signup.status(),201,await signup.text());
-const report={date:new Date().toISOString(),provider:'demo fixtures',database:'PostgreSQL isolated local demo',checks:[]};
+const report={date:new Date().toISOString(),provider:'demo fixtures',database:process.env.EPISTEME_DATABASE_DESCRIPTION||'Configured PostgreSQL; disposable acceptance workspace',checks:[]};
 const check=message=>{report.checks.push(message);console.log(message)};
 if(process.env.EPISTEME_DEMO_COOKIE==='1')await context.addCookies([{name:'episteme_session',value:'preserve-original-cookie-fixture',url:origin,httpOnly:true,sameSite:'Lax'}]);
 try{

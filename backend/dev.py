@@ -31,7 +31,7 @@ def main():
     parser.add_argument('--demo', action='store_true', help='Use labeled demo fixtures for this run without editing the env file.')
     parser.add_argument('--demo-db',action='store_true',help='Use an isolated native loopback PostgreSQL cluster for synthetic local acceptance; leaves configured databases unchanged.')
     args = parser.parse_args()
-    env_file = (args.env_file or next((p for p in (ROOT / '.env', ROOT / 'backend' / '.env') if p.exists()), ROOT / '.env')).resolve()
+    env_file = (args.env_file or next((p for p in (ROOT / 'backend' / '.env', ROOT / '.env') if p.exists()), ROOT / 'backend' / '.env')).resolve()
     if not env_file.is_file():
         parser.error('Create .env from .env.example, or supply --env-file backend/.env. Existing files are never overwritten.')
     for port in (args.api_port, args.web_port):

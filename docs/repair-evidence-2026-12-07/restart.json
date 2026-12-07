@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "workspace_id": "677b5888-765c-4e05-9eab-f9a250b0472c",
+  "source_count": 5,
+  "entity_count": 8,
+  "edge_count": 8,
+  "chat_messages": 4,
+  "run_count": 2,
+  "session_survived": true,
+  "scope": "Same authenticated HTTP session and saved records after API and both worker restarts."
+}

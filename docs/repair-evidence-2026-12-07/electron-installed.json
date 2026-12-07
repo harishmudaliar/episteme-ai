@@ -1,0 +1,31 @@
+{
+  "client": "installed Electron",
+  "origin": "http://127.0.0.1:53287",
+  "checks": [
+    "Signed into the web account and reopened its exact workspace, PDF and four saved chat messages.",
+    "Desktop PDF upload, worker extraction and refresh persistence passed.",
+    "Approved experiment in desktop UI; shared worker returned measured metrics and displayed results.",
+    "Desktop Markdown export opened and contains the measured run ID."
+  ],
+  "errors": [],
+  "run_id": "c230b776-e397-4775-a8af-b593393beeb5",
+  "metrics": {
+    "silhouette": {
+      "value": 0.8161921284303342,
+      "available": true,
+      "sample_size": 120,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 1062.9276852364605,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.2497396695947527,
+      "available": true,
+      "reason": null
+    }
+  },
+  "status": "passed"
+}

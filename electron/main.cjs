@@ -4,6 +4,13 @@ const https = require('node:https');
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Respect an explicit profile directory for independent desktop instances/tests.
+const profilePath = app.commandLine.getSwitchValue('user-data-dir');
+if (profilePath) {
+  fs.mkdirSync(path.resolve(profilePath), {recursive:true});
+  app.setPath('userData', path.resolve(profilePath));
+}
+
 const DEV_URL = process.env.EPISTEME_DEV_URL || 'http://127.0.0.1:5173';
 function apiBase() {
   let configured = process.env.EPISTEME_API_URL;

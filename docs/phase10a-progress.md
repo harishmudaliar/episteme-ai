@@ -53,3 +53,8 @@ Replies use polling instead of token streaming, consistent with the existing pro
 
 Research Team / Experiment Learning now shares the existing source evidence, Mistral adapter, workspace authorization, experiment approval and worker infrastructure. Migration 0013 is additive. Actual UI/API/PostgreSQL/worker verification passed in an isolated native PostgreSQL demo, including learned failure recovery and restart checkpoints. See [research-team progress](research-team-progress.md) for measured results and screenshots. This later verification does not assert that the earlier live-Mistral or production-Compose gates were resolved.
 
+
+
+## Repair follow-up: 7 December 2026
+
+The real Compose PostgreSQL/API/workers and production Nginx browser now pass disposable-account PDF extraction, persisted graph/citations, demo chat with follow-up/reopen, measured CPU experiments, failure/retry, export and account isolation. Migration head is 0014_agent_learning. The paper worker now receives the server AI settings; backend/.env is the default server secret source. Latest Mistral authentication/model-list checks pass, but completions return HTTP 402 (credits/billing); public Vercel auth returns database-unavailable 503 and its root serves FastAPI 404. These do not pass live/hosted acceptance. See [current client matrix, commands, evidence and exact blockers](repair-progress-2026-12-07.md). Earlier phase observations retain their historical scopes.

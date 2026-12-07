@@ -1,5 +1,15 @@
 # Architecture
 
+## Verified repair topology (7 December 2026)
+
+The current local topology is PostgreSQL at Compose `db:5432` (host loopback 55432), FastAPI at host 8001, `worker` for PDF/paper/team jobs, and `experiment-worker` for registered measured CPU jobs. Named database/source/experiment volumes remain intact. Alembic and FastAPI share the SQLAlchemy URL and reach `0014_agent_learning`. Local-socket psql success did not validate TCP authentication; the existing local role was aligned with `backend/.env` without resetting data.
+
+Server settings prefer explicit `EPISTEME_ENV_FILE`, then `backend/.env`, then root `.env`; process/Compose values take precedence over dotenv. Native startup uses the same default file. Invoke Compose with `--env-file backend/.env`. Both API and ingestion/paper worker receive `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY` and legacy provider settings. The experiment worker requires no model secret. Backend Docker context excludes secrets and local data.
+
+React uses relative `/api`. Vite at 5173 and Nginx at 4173 reach the same API/database/workers. Nginx serves nested frontend routes and forwards API requests before fallback. Packaged Electron serves bundled files through loopback and proxies to the same backend. Packaging uses the installed lockfile runtime to avoid a Windows archive-extraction lock.
+
+The old Vercel domain currently serves FastAPI, with `/` 404 and auth/database 503. `vercel.web.json` prepares a separate Vite frontend with an API-first rewrite to that preserved backend. Hosted ownership/settings/DB/workers/storage and HTTPS sessions remain unverified without deployment access. The latest key authenticates and lists the configured model; completions return HTTP 402 (provider credits/billing). See [current results and actions](docs/repair-progress-2026-12-07.md); historical unavailable-Docker statements below do not describe the current local stack.
+
 ## Electron, web release, and shared API
 
 The React/TypeScript app in `src/` is built once by Vite into `dist/`. The web client uses relative `/api` requests. Vite proxies these to `EPISTEME_API_TARGET` for development and preview; production Nginx proxies the same path to FastAPI and falls back to `index.html` for nested routes. Compose PostgreSQL remains the persistent source of truth; the API, ingestion worker, and experiment worker use the named database and file volumes.
