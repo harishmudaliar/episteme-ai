@@ -17,3 +17,26 @@ Production project settings, deployment commit and public-browser outcomes are r
 
 
 Vercel build settings were saved in the existing episteme-ai project: root empty (repository root), framework Vite, build npm run build:web, output dist, install npm ci. Git settings explicitly display Error: Project Link not found for harishmudaliar/episteme-ai and provide a Reconnect button. Automatic approval review rejected clicking Reconnect because it initiates an authorization flow without approved permission scope. No alternate authorization or deployment bypass was attempted. Reconnection needs user approval and completion of any GitHub authentication/permission prompt. The intended scope is this existing repository only.
+
+
+## Public-browser verification and current handoff
+
+The frontend configuration was pushed to GitHub main at `7a2e1e5fafbe7c7953e1edc11d606dfc092b8f70`. A fresh Chrome session then observed root HTTP 404 with no React UI, nested `/workspace/public-verification` HTTP 404, and the preserved API's disposable signup/signin HTTP 503 (database unavailable). No successful production deployment of this commit has been observed. Do not describe the frontend as live. Existing production deployments still reference their earlier imports until reconnection/deployment succeeds.
+
+| Check | Current local production web | Current hosted web |
+|---|---|---|
+| React rendering / nested refresh | PASS | FAIL: 404 |
+| Signup / signin / session refresh | PASS | FAIL: API 503 |
+| PDF upload / worker extraction / saved passage | PASS | BLOCKED by unavailable hosted auth/database |
+| Approved measured CPU experiment / result refresh | PASS: silhouette 0.8161921284, 120 synthetic rows | BLOCKED |
+| Live Mistral answer | BLOCKED: provider HTTP 402 | BLOCKED; hosted key/output not verified |
+
+Fresh local test records and the public Chrome probe are in `docs/deployment-evidence-2026-12-07`. No test credentials or upload files are published. Final production build passes and dist/index.html exists. Full backend tests: 35/35; frontend: 29/29; affected App tests after the fixture-token changes: 18/18. The source and docs were pushed normally, preserving existing remote commits. Generated installers remain ignored.
+
+### Exact remaining actions
+
+1. In [the existing frontend Git settings](https://vercel.com/harishmudaliars-projects/episteme-ai/settings/git), approve and complete **Reconnect** to **harishmudaliar/episteme-ai only**, including any GitHub confirmation yourself. The visible fault is **Project Link not found**. An asynchronous approval request is pending; automatic approval review blocked the agent from starting this authorization flow. Do not grant broader repository access merely to deploy this project.
+2. Once connected, confirm production branch **main**, then deploy the latest GitHub main commit. The project already has repository root, Vite, npm ci, npm run build:web and dist saved. Root vercel.json proxies API traffic to episteme-ai-o85y first and supplies the React fallback. Verify the deployment's Source SHA matches GitHub main after any final documentation push.
+3. In the preserved API project **episteme-ai-o85y > Settings > Environment Variables**, provide a reachable production **DATABASE_URL**, server-side **AI_API_KEY**, **AI_PROVIDER=mistral**, **AI_MODEL=mistral-small-2603**, **COOKIE_SECURE=true**, and **CORS_ORIGINS=https://episteme-ai-virid.vercel.app** where required. Do not use local-only database addresses or expose secrets through VITE_ variables. Apply Alembic migrations on the hosted database.
+4. Connect the existing paper **worker**, **experiment-worker**, and durable source/experiment storage to that same hosted database/API. No working hosted worker/storage deployment has been verified. Preserve the existing API domain and data while repairing these services.
+5. Resolve Mistral Studio credits/billing (completion HTTP 402), then retry one real source-grounded UI action. Repeat the public signup-to-PDF-to-measured-experiment workflow before calling the full website working.

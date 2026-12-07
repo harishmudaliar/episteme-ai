@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Browser-generated proposal and explicit approval returned a measured worker result that persisted after refresh."
+  ],
+  "errors": [],
+  "status": "passed",
+  "run_id": "7ed96927-0efa-46aa-b483-f9ccd53a6de7",
+  "metrics": {
+    "silhouette": {
+      "value": 0.8161921284303342,
+      "available": true,
+      "sample_size": 120,
+      "reason": null
+    },
+    "calinski_harabasz": {
+      "value": 1062.9276852364605,
+      "available": true,
+      "reason": null
+    },
+    "davies_bouldin": {
+      "value": 0.2497396695947527,
+      "available": true,
+      "reason": null
+    }
+  }
+}

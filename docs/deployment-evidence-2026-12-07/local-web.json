@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07T02:35:36.406Z",
+  "client": "web",
+  "origin": "http://127.0.0.1:4173",
+  "provider": "mistral",
+  "checks": [
+    "UI signup, sign-in, workspace creation and authenticated refresh passed.",
+    "PDF uploaded through UI, processed by worker and persisted after refresh.",
+    "Live paper analysis reached Mistral and displayed the provider failure in the UI.",
+    "Live Research Chat displayed the Mistral provider failure; no demo fallback was used.",
+    "Export downloaded and opened as Markdown for the saved workspace (private PDF excerpts excluded).",
+    "Second-account workspace, paper, chat and run access denied.",
+    "Sign-out revoked the session and protected route required sign-in."
+  ],
+  "errors": [],
+  "workspace_id": "ebb1d1fe-63f1-4236-9fbc-008cc0eb658e",
+  "source_id": "1b4f4909-2302-4ba6-8b4d-f24624dee35b",
+  "analysis_status": "failed",
+  "analysis_error": "Mistral returned HTTP 402. Check provider credits or billing, then retry.",
+  "conversation_id": "52b500ae-a940-495c-8a69-b907b841863a",
+  "chat_status": "failed",
+  "chat_error": "Mistral returned HTTP 402. Check provider credits or billing, then retry.",
+  "status": "blocked-live-provider"
+}

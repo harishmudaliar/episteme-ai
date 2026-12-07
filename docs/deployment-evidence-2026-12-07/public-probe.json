@@ -1,0 +1,12 @@
+{
+  "origin": "https://episteme-ai-virid.vercel.app",
+  "checked_at": "2026-12-07T02:53:42.295Z",
+  "root_status": 404,
+  "react_visible": false,
+  "nested_status": 404,
+  "nested_react_visible": false,
+  "api_signup_status": 503,
+  "api_signup_error": "Database unavailable. Check the server database configuration and migrations.",
+  "api_signin_status": 503,
+  "status": "frontend-not-live"
+}

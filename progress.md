@@ -2,7 +2,7 @@
 
 ## Website push/deployment follow-up
 
-Repair source pushed to existing GitHub main at d4b73cd2fd6885fc6d8f31d4e6c8589413166981 without rewriting history. Backend 35/35 and frontend 29/29 pass; current local browser auth/PDF/persistence/live-provider error handling and measured CPU experiment pass. Existing Vercel project episteme-ai was corrected from backend/FastAPI to root/Vite, npm ci, npm run build:web, dist. The API remains on episteme-ai-o85y. Root vercel.json supplies API-first routing and the SPA fallback. See [deployment verification](docs/deployment-progress-2026-12-07.md) for the final deployed commit and public workflow outcome.
+Repair source pushed to existing GitHub main at d4b73cd2fd6885fc6d8f31d4e6c8589413166981 without rewriting history. Backend 35/35 and frontend 29/29 pass; current local browser auth/PDF/persistence/live-provider error handling and measured CPU experiment pass. Existing Vercel project episteme-ai was corrected from backend/FastAPI to root/Vite, npm ci, npm run build:web, dist. The API remains on episteme-ai-o85y. Root vercel.json supplies API-first routing and the SPA fallback. Frontend config pushed at 7a2e1e5fafbe7c7953e1edc11d606dfc092b8f70. Public Chrome still shows root/nested 404 and auth 503. Vercel explicitly reports Project Link not found; reconnect was blocked by automatic approval review and awaits user approval. No latest-source public deployment is certified. See [deployment verification](docs/deployment-progress-2026-12-07.md) for the final deployed commit and public workflow outcome.
 
 ## Repair verification: 7 December 2026
 
