@@ -4,6 +4,12 @@
 
 ResearchGraph for NavUtkarsh × Leo Hackathon, Problem Statement 03.
 
+## Production build settings (current)
+
+The website target is the existing **episteme-ai-o85y** Vercel project. Set Root Directory to the repository root (leave empty), Framework to Vite, Install Command to `npm ci`, Build Command to `npm run build:web`, and Output Directory to **dist**. A local lockfile build and the previous Vercel log both generate `dist/index.html` and `dist/assets/`; `dist/web` is not used. The previous missing-dist error came from a lingering `backend` Root Directory/FastAPI preset, which made Vercel inspect the wrong output location.
+
+`vercel.json` forwards `/api` to the preserved `episteme-ai-virid.vercel.app` FastAPI service before the React fallback. The API project's root remains `backend`, with separate `backend/vercel.json` settings. See [production output repair and live checks](docs/production-output-fix-2026-12-07.md). The older project-role assignments below are historical.
+
 ## Website deployment follow-up
 
 The existing Vercel website project is `harishmudaliars-projects/episteme-ai` (domain `episteme-ai-virid.vercel.app`). Its settings are now repository root `.`, Vite, install `npm ci`, build `npm run build:web`, output `dist`. Root `vercel.json` proxies `/api` to the preserved `episteme-ai-o85y.vercel.app` FastAPI project before the React fallback. See [push/deployment evidence and current public verification](docs/deployment-progress-2026-12-07.md). Frontend rendering and full hosted workflow status are reported separately there. Latest public Chrome verification still returns root/nested-route 404 and hosted auth 503; the Git connection reports Project Link not found and awaits approval to reconnect. The frontend is not yet verified live.

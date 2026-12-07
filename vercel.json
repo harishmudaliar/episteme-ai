@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://episteme-ai-o85y.vercel.app/api/:path*"
+      "destination": "https://episteme-ai-virid.vercel.app/api/:path*"
     },
     {
       "source": "/((?!api(?:/|$)).*)",
