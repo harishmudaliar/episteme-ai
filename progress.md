@@ -1,5 +1,11 @@
 # Progress
 
+## Public deployment verification: 7 December 2026
+
+Fresh `npm ci` from the committed lockfile succeeded with `ELECTRON_SKIP_BINARY_DOWNLOAD=1`; `npm run build:web` passed and produced repository-root `dist/index.html` (418 bytes) plus `dist/assets/index-CE35eesh.css` and `dist/assets/index-D3bmWghi.js`. This confirms the Vercel Output Directory must be `dist` relative to Root Directory `.`. Historical Vercel build evidence for failed `1d86fb0` records the same output; Vercel had Root Directory `backend` and the FastAPI preset, so it checked `backend/dist` after Vite wrote root `dist`.
+
+Remote `main` and local HEAD both resolve to `9650de8fa7c41d1f706b2ef4e67dfe8bbf47cf59`. `https://episteme-ai-o85y.vercel.app/`, `/sign-in`, and `/workspace/public-verification` each returned HTTP 200 with the React root and hashed JS/CSS assets. `/api/health` returned HTTP 200 with `{"status":"ok","service":"episteme-ai"}`. Production signup using an automatically generated disposable account returned HTTP 503, `Database unavailable. Check the server database configuration and migrations.` No account/workspace was created, and session, workspace, PDF upload/extraction, hosted database, worker, and storage checks could not proceed. The connected browser host was unavailable, so Vercel's Ready indicator and deployment Source SHA could not be checked; do not claim the running deployment SHA matches `main` until the dashboard confirms it. No frontend/config code change was needed after the existing repair; README/progress now record the verified output and public status.
+
 ## Production missing-dist repair
 
 Confirmed failed deployment 1d86fb0 did build repository-root dist/index.html; target episteme-ai-o85y still had Root Directory backend and FastAPI preset, so Vercel checked the wrong directory. Saved root/Vite/npm ci/npm run build:web/dist for that existing project. Made Vite output explicit, prevented a self-proxy by routing API traffic to the preserved virid FastAPI service, and isolated backend Vercel configuration. Lockfile install, production rebuild and 29/29 frontend tests pass. See [production repair evidence and current live verification](docs/production-output-fix-2026-12-07.md).

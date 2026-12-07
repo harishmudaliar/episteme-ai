@@ -6,15 +6,17 @@ ResearchGraph for NavUtkarsh × Leo Hackathon, Problem Statement 03.
 
 ## Production build settings (current)
 
-The website target is the existing **episteme-ai-o85y** Vercel project. Set Root Directory to the repository root (leave empty), Framework to Vite, Install Command to `npm ci`, Build Command to `npm run build:web`, and Output Directory to **dist**. A local lockfile build and the previous Vercel log both generate `dist/index.html` and `dist/assets/`; `dist/web` is not used. The previous missing-dist error came from a lingering `backend` Root Directory/FastAPI preset, which made Vercel inspect the wrong output location.
+The website target is the existing **episteme-ai-o85y** Vercel project. Its required settings are Root Directory `.` (repository root), Framework **Vite**, Install Command `npm ci`, Build Command `npm run build:web`, and Output Directory `dist`. A fresh lockfile install and production build generate `dist/index.html` and `dist/assets/`; `dist/web` is not used. The failed build ran from the repository root and created `dist`, while Vercel's saved Root Directory was `backend` with the FastAPI preset, so Vercel checked `backend/dist` and reported that no `dist` existed.
 
-`vercel.json` forwards `/api` to the preserved `episteme-ai-virid.vercel.app` FastAPI service before the React fallback. The API project's root remains `backend`, with separate `backend/vercel.json` settings. See [production output repair and live checks](docs/production-output-fix-2026-12-07.md). The older project-role assignments below are historical.
+`vercel.json` forwards `/api` to the existing FastAPI service before the React fallback. The API project's root remains `backend`, with separate `backend/vercel.json` settings. On 7 December 2026, `https://episteme-ai-o85y.vercel.app/`, `/sign-in`, and `/workspace/public-verification` returned HTTP 200 and the React app shell; `/api/health` returned HTTP 200. A disposable production signup attempt returned HTTP 503 (`Database unavailable`), so sign-in, session persistence, workspace creation, PDF upload/extraction and hosted database/worker/storage are not verified. The deployment's Ready state and source SHA could not be read because the connected browser access host was unavailable. See [production output repair and live checks](docs/production-output-fix-2026-12-07.md).
 
-## Website deployment follow-up
+## Historical website deployment follow-up
+
+The notes below record earlier verification dates and project assignments; they are superseded by the current `episteme-ai-o85y` settings and public probe in **Production build settings (current)** above.
 
 The existing Vercel website project is `harishmudaliars-projects/episteme-ai` (domain `episteme-ai-virid.vercel.app`). Its settings are now repository root `.`, Vite, install `npm ci`, build `npm run build:web`, output `dist`. Root `vercel.json` proxies `/api` to the preserved `episteme-ai-o85y.vercel.app` FastAPI project before the React fallback. See [push/deployment evidence and current public verification](docs/deployment-progress-2026-12-07.md). Frontend rendering and full hosted workflow status are reported separately there. Latest public Chrome verification still returns root/nested-route 404 and hosted auth 503; the Git connection reports Project Link not found and awaits approval to reconnect. The frontend is not yet verified live.
 
-## Current verification: 7 December 2026
+## Local stack verification: 7 December 2026
 
 The preserved Docker/PostgreSQL stack now migrates to `0014_agent_learning`. Production Nginx web demo acceptance passes PDF extraction, persistence, cited analysis, saved chat, graph review, measured experiments, retry, export and account isolation. Latest Mistral authentication and model-list checks pass; completion requests remain blocked by HTTP 402 (provider credits/billing). The old Vercel URL serves FastAPI, with `/` returning 404 and signup/signin returning database-unavailable 503. No working public website is verified. See [current repair report, client results and deployment actions](docs/repair-progress-2026-12-07.md); earlier release records below are historical.
 
